@@ -1,0 +1,155 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: "Vidaloka", serif;
+  font-weight: 400;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  color: #e0e0e0;
+  font-family: "Vidaloka", serif;
+  background-color: #181818;
+  color: #222;
+}
+
+/* Header */
+header {
+  background-color: #380516;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+}
+
+header .logo {
+  display: flex;
+  align-items: center;
+}
+
+header .logo img {
+  height: 55px;
+  margin-right: 12px;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, a, button, input, nav a {
+  font-family: "Vidaloka", serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.5px;
+  color: #e0e0e0 !important;
+}
+
+/* Navegación */
+nav a {
+  color: #fff;
+  margin-left: 20px;
+  text-decoration: none;
+  transition: 0.3s;
+  font-size: 1.1rem;
+}
+/*Cambiar el color cuando se pasa el mouse popr encima */
+nav a:hover,
+nav a.active {
+  color: #e0e0e0c4 !important;
+}
+
+/* Hero */
+.hero {
+  color: #fff;
+  text-align: center;
+  padding: 100px 20px;
+
+    /* Centrado y espacio lateral */
+  max-width: 900px;       /* limita el ancho del contenido */
+  margin: 0 auto;         /* centra horizontalmente */
+  border-radius: 12px;    /* opcional: esquinas suaves */
+}
+
+.hero h2 {
+  font-size: 2.7rem;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 1.3rem;
+  margin-bottom: 30px;
+}
+
+.btn {
+  background-color: #ffcc00;
+  color: #111;
+  padding: 12px 25px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #e6b800;
+}
+
+/* Productos */
+.productos {
+  padding: 50px 40px;
+}
+
+.productos h2 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+}
+
+/* Grid de productos */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+/* Card de producto */
+.card {
+  background-color: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  font-size: 1.5rem;
+}
+
+.card p {
+  margin-bottom: 8px;
+  color: #444;
+  font-size: 1rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  background-color: #111;
+  color: #fff;
+  padding: 25px 0;
+  margin-top: 50px;
+}
