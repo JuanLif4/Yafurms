@@ -1,40 +1,176 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Yafurms - Perfumería</title>
 
-  <!-- Fuente Vidaloka -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vidaloka&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <!-- Estilos -->
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/footer.css">
 </head>
+
 <body>
   <header>
     <div class="logo">
       <img src="img/IconoMasCercaSinFondopng.png" alt="Yafurms">
       <h1>Yafurms</h1>
     </div>
-    <nav>
-      <a href="#" class="active">Inicio</a>
-      <a href="#">Perfumes</a>
-      <a href="#">Marcas</a>
-      <a href="#">Contacto</a>
-    </nav>
+<nav>
+    <a href="#" class="active">Inicio</a>
+    <a href="perfumes.html">Perfumes</a>
+
+    <div class="dropdown" id="marcas-dropdown">
+        <a href="#" onclick="toggleDropdown(event)">Marcas <i class="fas fa-chevron-down"></i></a> 
+        
+        <div class="dropdown-content">
+            <a href="#">Acqua Di Parma</a>
+            <a href="#">Creed</a>
+            <a href="#">Mancera</a>
+            <a href="#">Montale</a>
+        </div>
+    </div>
+    
+    <a href="#">Contacto</a>
+</nav>
+
+    <div class="header-icons">
+      <a href="#"><i class="fas fa-search"></i></a>
+      <a href="#"><i class="fas fa-shopping-cart"></i></a>
+      <a href="#"><i class="fas fa-user"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+    </div>
   </header>
 
-  <section class="hero">
-    <h2>Yafurms</h2>
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. </p>
+  <section class="video-banner">
+    <video autoplay muted loop playsinline>
+      <source src="videos/creed.webm" type="video/webm">
+      Tu navegador no soporta videos HTML5.
+    </video>
   </section>
 
-  <section class="productos">
-    <h2>Nuestros productos</h2>
-    <div id="lista-productos" class="grid"></div>
+  <section class="explora-productos">
+    <h2>Explora nuestros productos</h2>
+
+    <div class="productos-grid">
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/acquaNegrowebp.webp" alt="Perfume 1">
+        </div>
+        <h3>Acqua Di Parma</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/creedCafe.png" alt="Perfume 2">
+        </div>
+        <h3>Creed Aventus</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/manceraCafe.png" alt="Perfume 3">
+        </div>
+        <h3>Mancera</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/montaleCafe.png" alt="Perfume 4">
+        </div>
+        <h3>Montale</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/xerjoffMorado.webp" alt="Perfume 5">
+        </div>
+        <h3>Xerjoff</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/initioMoradol.webp" alt="Perfume 6">
+        </div>
+        <h3>Initio</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/MarleyModado.webp" alt="Perfume 7">
+        </div>
+        <h3>Parfums de Marly</h3>
+      </div>
+
+      <div class="producto-card">
+        <div class="producto-recuadro">
+          <img src="img/TomMorado.webp" alt="Perfume 8">
+        </div>
+        <h3>Tom Ford</h3>
+      </div>
+
+    </div>
+  </section>
+<section class="imagen-completa">
+    <div class="carrusel-container">
+        <div class="carrusel-slides">
+            <div class="slide">
+                <img src="img/XerjoffGrande.webp" alt="Imagen 1">
+            </div>
+            <div class="slide">
+                <img src="img/CreedGrande.webp" alt="Imagen 2">
+            </div>
+            <div class="slide">
+                <img src="img/amoageGrande.webp" alt="Imagen 3">
+            </div>
+            
+            <div class="slide clone">
+                <img src="img/XerjoffGrande.webp" alt="Imagen 1 Clon">
+            </div>
+        </div>
+    </div>
+</section>
+
+  <section class="proximas-marcas">
+    <h2>Proximas marcas</h2>
+
+    <div class="marca-grid">
+
+      <div class="marca-card">
+        <div class="marca-recuadro">
+          <img src="img/amouageLogo.webp" alt="Marca 1">
+        </div>
+        <h3>Amouage</h3>
+      </div>
+
+      <div class="marca-card">
+        <div class="marca-recuadro">
+          <img src="img/kilian-parisLogo.webp" alt="Marca 2">
+        </div>
+        <h3>Kilian Paris</h3>
+      </div>
+
+      <div class="marca-card">
+        <div class="marca-recuadro">
+          <img src="img/nishaneLogo.webp" alt="Marca 3">
+        </div>
+        <h3>Nishane</h3>
+      </div>
+
+      <div class="marca-card">
+        <div class="marca-recuadro">
+          <img src="img/maison-francis-kurkdjianLogo.webp" alt="Marca 4">
+        </div>
+        <h3>Maison Francis Kurkdjian</h3>
+      </div>
+
+    </div>
   </section>
 
   <footer>
@@ -43,4 +179,5 @@
 
   <script src="js/main.js"></script>
 </body>
+
 </html>
