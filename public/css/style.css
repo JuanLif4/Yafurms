@@ -210,7 +210,7 @@ nav a.active {
 
 /* 5. El título del producto */
 .producto-card h3{
-  font-size: 1.2rem;
+  font-size: 1rem;
   margin-top: 0;
   color: #e0e0e0 !important;
 }
@@ -425,3 +425,21 @@ nav a.active {
     color: #a0a0a0;
 }
 
+
+/* ==================================== */
+/* ESTILOS PARA LA SECCIÓN DE MARCAS Y PRODUCTOS */
+/* ==================================== */
+
+/* ... (mantén los estilos de .seccion-marcas, .contenedor-principal, .filtro-marcas, etc.) ... */
+
+/* Ajusta los estilos generales de los enlaces de las marcas para que combinen */
+.lista-marcas li a {
+    color: #e0e0e0 !important; /* Texto claro */
+    font-size: 1.05rem;
+    padding: 10px 0;
+}
+
+.lista-marcas li a:hover {
+    color: #ffcc00 !important; /* Dorado al pasar el ratón */
+    font-weight: bold;
+}

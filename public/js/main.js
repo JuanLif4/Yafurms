@@ -1,130 +1,145 @@
+// public/js/main.js
 
-fetch("/api/productos")
-    .then(res => res.json())
-    .then(data => {
-        const cont = document.getElementById("productos");
-        cont.innerHTML = data.map(p => `
-            <p>${p.nombre} - $${p.precio} - Stock: ${p.stock}</p>
-        `).join("");
-    })
-    .catch(err => console.error(err));
+/* ================================================= */
+/* CONFIGURACIÓN BASE                                */
+/* ================================================= */
 
+// La URL base de la API
+const API_BASE_URL = "http://localhost:5000/api/productos"; 
+let productosContenedor; 
 
-// Espera a que la ventana y todos sus recursos (incluidas las imágenes) estén completamente cargados
-window.addEventListener('load', () => {
-
-    const carruselSlides = document.querySelector('.carrusel-slides');
-    const slides = document.querySelectorAll('.slide');
-    
-    // El número total de diapositivas reales, más el clon. 
-    // Ahora incluye el clon al final.
-    const totalItems = slides.length; 
-    
-    let currentSlide = 0;
-
-    // Función que mueve el carrusel aplicando un 'transform'
-    function updateCarrusel(smoothTransition = true) {
-        // Aseguramos que 'slides[0]' existe antes de usar clientWidth
-        const slideWidth = slides[0] ? slides[0].clientWidth : 0; 
-        const newPosition = -currentSlide * slideWidth;
-        
-        // Aplica o quita la transición (la clave para el salto instantáneo)
-        carruselSlides.style.transition = smoothTransition ? 'transform 0.5s ease-in-out' : 'none';
-        carruselSlides.style.transform = `translateX(${newPosition}px)`;
-    }
-
-    // Función para avanzar con el loop fluido
-    function nextSlide() {
-        // 1. Mueve el carrusel una posición hacia adelante
-        currentSlide++;
-
-        // 2. Si el carrusel llega al CLON (el último elemento, índice totalItems - 1)
-        if (currentSlide === totalItems - 1) {
-            
-            // a. Ejecuta la transición suave hacia el clon
-            updateCarrusel(true); 
-
-            // b. Espera a que la transición termine (0.5s)
-            setTimeout(() => {
-                // c. Mueve instantáneamente (sin transición) al inicio real (índice 0)
-                currentSlide = 0; 
-                updateCarrusel(false); 
-            }, 500); // 500ms debe coincidir con la duración de la transición en tu CSS
-        } 
-        // 3. Si no hemos llegado al clon, solo avanza suavemente
-        else if (currentSlide < totalItems - 1) {
-             updateCarrusel(true);
-        }
-    }
-
-    // Establece el temporizador para que el carrusel se mueva cada 2000 ms (2 segundos)
-    let carruselInterval = setInterval(nextSlide, 2000);
-
-    // Pausa/Reanuda el carrusel al pasar el mouse
-    carruselSlides.addEventListener('mouseenter', () => {
-        clearInterval(carruselInterval);
-    });
-
-    carruselSlides.addEventListener('mouseleave', () => {
-        carruselInterval = setInterval(nextSlide, 2000);
-    });
-
-    // Asegura que el carrusel esté en la posición inicial al cargar
-    updateCarrusel(false); 
+// Obtener el contenedor cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', () => {
+    productosContenedor = document.getElementById('productos-contenedor');
+    // Iniciar la carga de productos sin filtro al inicio
+    cargarProductos();
 });
 
 
-/* ==================================== */
-/* SCRIPT PARA MENÚ DESPLEGABLE (CLIC) */
-/* ==================================== */
+/* ================================================= */
+/* 1. FUNCIONALIDAD DE FILTRADO POR MARCA            */
+/* ================================================= */
+
+/**
+ * Maneja el clic en un enlace de marca y recarga los productos.
+ * @param {string} marca - El nombre de la marca a filtrar.
+ * @param {Event} event - El objeto de evento del clic.
+ */
+function filtrarPorMarca(marca, event) {
+    // Evita que el navegador navegue a '#'
+    event.preventDefault(); 
+    
+    // Remueve la clase 'active-filter' de todos los enlaces y la agrega al actual
+    document.querySelectorAll('.lista-marcas a').forEach(a => a.classList.remove('active-filter'));
+    event.target.classList.add('active-filter');
+    
+    // Carga los productos con el filtro
+    cargarProductos(marca);
+}
+// Hacemos que esta función sea global (importante para que el onclick del HTML la encuentre)
+window.filtrarPorMarca = filtrarPorMarca; 
+
+
+/* ================================================= */
+/* 2. LÓGICA DE CARGA DE PRODUCTOS                   */
+/* ================================================= */
+
+/**
+ * Función principal para obtener y renderizar los productos.
+ * @param {string | null} marca - Marca opcional para filtrar.
+ */
+async function cargarProductos(marca = null) {
+    if (!productosContenedor) return; // Salir si el contenedor no está listo
+
+    productosContenedor.innerHTML = ''; // Limpiar productos anteriores
+    
+    // 1. CONSTRUIR LA URL DE LA API
+    let fetchURL = API_BASE_URL;
+    if (marca) {
+        // Si hay una marca, añade el parámetro de consulta.
+        fetchURL = `${API_BASE_URL}?marca=${encodeURIComponent(marca)}`;
+    }
+    
+    try {
+        const response = await fetch(fetchURL); // 💡 Usa la URL construida
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        const productos = await response.json();
+        
+        if (productos.length === 0) {
+             productosContenedor.innerHTML = '<p style="color: #e0e0e0; text-align:center; grid-column: 1 / -1;">No se encontraron productos para esta marca.</p>';
+             return;
+        }
+
+        // 2. Renderizar cada producto
+        productos.forEach(producto => {
+            const tarjeta = crearTarjetaProducto(producto);
+            productosContenedor.appendChild(tarjeta);
+        });
+
+    } catch (error) {
+        console.error("Error al cargar productos:", error);
+        productosContenedor.innerHTML = '<p style="color: #ff5555; text-align:center; grid-column: 1 / -1;">Error al cargar productos. Asegúrate que el servidor esté corriendo.</p>';
+    }
+}
+
+
+/* ================================================= */
+/* 3. GENERADOR DE HTML DE LA TARJETA (crearTarjetaProducto) */
+/* ================================================= */
+
+/**
+ * Función que crea el elemento HTML de la tarjeta de producto.
+ * (Mantenemos esta función separada para la limpieza del código)
+ */
+function crearTarjetaProducto(producto) {
+    const card = document.createElement('div');
+    card.classList.add('producto-card');
+
+    const precioFormateado = producto.precio.toLocaleString('es-CL', {
+        style: 'currency',
+        currency: 'CLP', 
+        minimumFractionDigits: 0
+    });
+    
+    // Plantilla HTML de la tarjeta
+    card.innerHTML = `
+        <div class="producto-imagen-recuadro">
+            <img src="${producto.imagenURL}" alt="${producto.nombre}">
+        </div>
+        <div class="producto-detalles">
+            <h3>${producto.nombre}</h3>
+            <p class="producto-precio">${precioFormateado}</p>
+        </div>
+        <button class="btn-agregar-carrito">Agregar al carrito</button>
+    `;
+    return card;
+}
+
+
+/* ================================================= */
+/* 4. FUNCIONALIDAD DEL MENÚ DESPLEGABLE             */
+/* ================================================= */
 
 // Función para alternar la visibilidad del menú
 function toggleDropdown(event) {
-    // Previene que el navegador siga el enlace (href="#")
     event.preventDefault();
-
-    // Selecciona el contenedor de la ventana desplegable
     const dropdownContent = document.querySelector('.dropdown-content');
-
-    // Alterna la clase 'show' en el contenedor del menú
     dropdownContent.classList.toggle('show');
 }
+window.toggleDropdown = toggleDropdown; // Hacemos la función global
 
 // Cierra el menú si el usuario hace clic en cualquier otro lugar de la página
 window.addEventListener('click', function(event) {
-    // Revisa si el clic no fue dentro del contenedor del dropdown
     const dropdown = document.querySelector('.dropdown');
-    if (!dropdown.contains(event.target)) {
-        // Si hay un menú desplegable visible, lo oculta
+    // Aseguramos que el evento existe y que el clic no fue dentro del dropdown
+    if (dropdown && !dropdown.contains(event.target)) { 
         const openDropdown = document.querySelector('.show');
         if (openDropdown) {
             openDropdown.classList.remove('show');
         }
     }
 });
-
-
- // Función para alternar la visibilidad del menú
-    function toggleDropdown(event) {
-        // Previene que el navegador siga el enlace (href="#")
-        event.preventDefault();
-
-        // Selecciona el contenedor de la ventana desplegable
-        const dropdownContent = document.querySelector('.dropdown-content');
-
-        // Alterna la clase 'show' en el contenedor del menú
-        dropdownContent.classList.toggle('show');
-    }
-
-    // Cierra el menú si el usuario hace clic en cualquier otro lugar de la página
-    window.addEventListener('click', function(event) {
-        // Revisa si el clic no fue dentro del contenedor del dropdown
-        const dropdown = document.querySelector('.dropdown');
-        if (dropdown && !dropdown.contains(event.target)) {
-            // Si hay un menú desplegable visible, lo oculta
-            const openDropdown = document.querySelector('.show');
-            if (openDropdown) {
-                openDropdown.classList.remove('show');
-            }
-        }
-    });

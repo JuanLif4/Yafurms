@@ -1,88 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vidaloka&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vidaloka&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/perfumes.css">
 </head>
+
 <body>
     <header>
-    <div class="logo">
-      <img src="img/IconoMasCercaSinFondopng.png" alt="Yafurms">
-      <h1>Yafurms</h1>
-    </div>
-<nav>
-    <a href="index.html" class="active">Inicio</a>
-    <a href="#">Perfumes</a>
-
-    <div class="dropdown" id="marcas-dropdown">
-        <a href="#" onclick="toggleDropdown(event)">Marcas <i class="fas fa-chevron-down"></i></a> 
-        
-        <div class="dropdown-content">
-            <a href="#">Acqua Di Parma</a>
-            <a href="#">Creed</a>
-            <a href="#">Mancera</a>
-            <a href="#">Montale</a>
+        <div class="logo">
+            <img src="img/IconoMasCercaSinFondopng.png" alt="Yafurms">
+            <h1>Yafurms</h1>
         </div>
-    </div>
-    
-    <a href="#">Contacto</a>
-</nav>
-    <div class="header-icons">
-      <a href="#"><i class="fas fa-search"></i></a>
-      <a href="#"><i class="fas fa-shopping-cart"></i></a>
-      <a href="#"><i class="fas fa-user"></i></a>
-      <a href="#"><i class="fab fa-instagram"></i></a>
-    </div>
-  </header>
+        <nav>
+            <a href="index.html" class="active">Inicio</a>
+            <a href="perfumes.html">Perfumes</a>
 
+            <div class="dropdown" id="marcas-dropdown">
+                <a href="#" onclick="toggleDropdown(event)">Marcas <i class="fas fa-chevron-down"></i></a>
 
-  <section class="seccion-marcas">
-    <div class="contenedor-principal">
-
-        <aside class="filtro-marcas">
-            <h2>Marcas</h2>
-            <ul class="lista-marcas">
-                <li><a href="#">Acqua Di Parma</a></li>
-                <li><a href="#">Creed Aventus</a></li>
-                <li><a href="#">Mancera</a></li>
-                <li><a href="#">Montale</a></li>
-                <li><a href="#">Xerjoff</a></li>
-                <li><a href="#">Initio</a></li>
-                <li><a href="#">Parfums de Marly</a></li>
-                <li><a href="#">Tom Ford</a></li>
-            </ul>
-        </aside>
-
-        <main class="productos-area">
-            <div class="orden-productos">
-                <span>Orden predeterminado</span>
+                <div class="dropdown-content">
+                    <a href="#">Acqua Di Parma</a>
+                    <a href="#">Creed</a>
+                    <a href="#">Mancera</a>
+                    <a href="#">Montale</a>
+                </div>
             </div>
-            
-            <div class="productos-grid">
-                <div class="producto-card">
-                    <div class="producto-recuadro">
-                        <img src="img/acquaNegrowebp.webp" alt="Perfume 1">
-                    </div>
-                    <h3>Aqcua Di Parma</h3>
-                </div>
-                <div class="producto-card">
-                    <div class="producto-recuadro">
-                        <img src="img/creedCafe.png" alt="Perfume 2">
-                    </div>
-                    <h3>Creed Aventus</h3>
-                </div>
-                </div>
-        </main>
 
-    </div>
-</section>
+            <a href="#">Contacto</a>
+        </nav>
+
+        <div class="header-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+            <a href="#"><i class="fas fa-shopping-cart"></i></a>
+            <a href="#"><i class="fas fa-user"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+    </header>
+
+
+    <section class="seccion-marcas">
+        <div class="contenedor-principal">
+
+            <aside class="filtro-marcas">
+                <h2>Marcas</h2>
+                <ul class="lista-marcas">
+                    <li><a href="#" onclick="filtrarPorMarca('Acqua Di Parma', event)">Acqua Di Parma</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Creed', event)">Creed Aventus</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Mancera', event)">Mancera</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Montale', event)">Montale</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Xerjoff', event)">Xerjoff</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Initio', event)">Initio</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Parfums de Marly', event)">Parfums de Marly</a></li>
+                    <li><a href="#" onclick="filtrarPorMarca('Tom Ford', event)">Tom Ford</a></li>
+                </ul>
+            </aside>
+
+            <main class="productos-area">
+                <div class="orden-productos">
+                    <span>Orden predeterminado</span>
+                </div>
+
+                <div class="productos-grid" id="productos-contenedor">
+                </div>
+            </main>
+
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
 </body>
+
 </html>

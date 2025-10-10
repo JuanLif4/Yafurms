@@ -5,6 +5,8 @@ const productoSchema = new mongoose.Schema({
     descripcion: String,
     precio: {type: Number, required: true},
     stock: {type: Number, default: 0},
+    //Ruta de la imagen del producto
+    imagenURL: {type: String, default: 'img/acquaNegrowebp.webp'}
 });
 
 module.exports = mongoose.model("Producto", productoSchema);
